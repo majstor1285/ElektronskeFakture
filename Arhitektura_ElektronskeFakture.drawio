@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="j7yW2lUg_r1Bv_4X70Bs">
-    <mxGraphModel dx="1704" dy="895" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1414" dy="743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -38,6 +38,9 @@
           <mxGeometry relative="1" x="-0.1654" y="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="cP6kcbsG9h_BJHuaGWAJ-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;XML razmena faktura&lt;/p&gt;&lt;p&gt;&lt;code&gt;faktura.xml&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;code&gt;faktura.xsd&lt;/code&gt; — validacija na servisu&lt;/p&gt;" vertex="1">
+          <mxGeometry height="30" width="140" x="340" y="430" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
