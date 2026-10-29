@@ -1,13 +1,9 @@
+
 import requests
 
 adresa_servisa = "http://127.0.0.1:8000"
+zaglavlja = {"X-API-Key": "***UKLONJENO***"}
 
-# API kljuc za pristup servisu
-zaglavlja = {
-    "X-API-Key": "***UKLONJENO***"
-}
-
-# Podaci nove fakture
 nova_faktura = {
     "broj": "FA-2026-005",
     "izdavalac": "Firma Zeta d.o.o.",
@@ -17,19 +13,21 @@ nova_faktura = {
 }
 
 try:
-    # Slanje nove fakture servisu
+    # Pokusavamo da dodamo fakturu
     odgovor = requests.post(
         adresa_servisa + "/fakture",
         json=nova_faktura,
         headers=zaglavlja
     )
 
-    odgovor.raise_for_status()
+    if odgovor.status_code == 409:
+        print("Faktura vec postoji:", odgovor.json()["poruka"])
+    else:
+        odgovor.raise_for_status()
+        print("Odgovor servisa:")
+        print(odgovor.json())
 
-    print("Odgovor servisa:")
-    print(odgovor.json())
-
-    # Ucitavanje faktura nakon slanja
+    # Prikazujemo sve fakture, cak i ako je dodavanje odbijeno
     odgovor = requests.get(
         adresa_servisa + "/fakture",
         headers=zaglavlja

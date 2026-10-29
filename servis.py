@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Request, HTTPException, Depends
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from lxml import etree
 from baza import povezi_bazu, napravi_tabelu, dodaj_pocetne_fakture
@@ -67,7 +68,10 @@ def prikazi_jednu_fakturu(broj_fakture: str):
     veza.close()
 
     if red is None:
-        return {"poruka": "Faktura nije pronađena"}
+        return JSONResponse(
+    status_code=404,
+    content={"poruka": "Faktura nije pronađena"}
+)
 
     return dict(red)
 
@@ -83,7 +87,10 @@ def dodaj_fakturu(nova_faktura: Faktura):
 
     if postojeca is not None:
         veza.close()
-        return {"poruka": "Faktura sa ovim brojem već postoji"}
+        return JSONResponse(
+            status_code=409,
+            content={"poruka": "Faktura sa ovim brojem već postoji"}
+        )
 
     veza.execute("""
         INSERT INTO fakture (broj, izdavalac, primalac, datum, iznos)
@@ -122,7 +129,10 @@ def izmeni_fakturu(broj_fakture: str, izmenjena_faktura: Faktura):
 
     if rezultat.rowcount == 0:
         veza.close()
-        return {"poruka": "Faktura nije pronađena"}
+        return JSONResponse(
+    status_code=404,
+    content={"poruka": "Faktura nije pronađena"}
+)
 
     red = veza.execute(
         "SELECT * FROM fakture WHERE broj = ?",
@@ -136,7 +146,47 @@ def izmeni_fakturu(broj_fakture: str, izmenjena_faktura: Faktura):
         "faktura": dict(red)
     }
 
-@app.post("/fakture/xml")
+@app.delete("/fakture/{broj_fakture}")
+def obrisi_fakturu(broj_fakture: str):
+    veza = povezi_bazu()
+
+    rezultat = veza.execute(
+        "DELETE FROM fakture WHERE broj = ?",
+        (broj_fakture,)
+    )
+
+    veza.commit()
+
+    if rezultat.rowcount == 0:
+        veza.close()
+        return JSONResponse(
+            status_code=404,
+            content={"poruka": "Faktura nije pronađena"}
+        )
+
+    veza.close()
+
+    return {
+        "poruka": "Faktura je uspešno obrisana",
+        "broj": broj_fakture
+    }
+
+
+@app.post(
+    "/fakture/xml",
+    openapi_extra={
+        "requestBody": {
+            "required": True,
+            "content": {
+                "application/xml": {
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+)
 async def primi_xml_fakturu(zahtev: Request):
     # Učitavamo XML koji je klijent poslao
     sadrzaj = await zahtev.body()
