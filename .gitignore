@@ -1,0 +1,10 @@
+# Privremeni Python fajlovi
+__pycache__/
+*.pyc
+
+# Lokalna baza podataka
+fakture.db
+
+# Stare kopije servisa
+servis_pre_xml.py
+servis_stara_kopija.py

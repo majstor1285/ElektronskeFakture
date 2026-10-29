@@ -1,0 +1,45 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="j7yW2lUg_r1Bv_4X70Bs">
+    <mxGraphModel dx="1704" dy="895" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="PD3oeYnrGeV75WaED0k1-6" edge="1" parent="1" source="PD3oeYnrGeV75WaED0k1-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="PD3oeYnrGeV75WaED0k1-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PD3oeYnrGeV75WaED0k1-7" connectable="0" parent="PD3oeYnrGeV75WaED0k1-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;p&gt;&lt;code&gt;HTTP / REST — JSON i XML&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1429" y="-1" as="geometry">
+            <mxPoint x="9" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PD3oeYnrGeV75WaED0k1-12" connectable="0" parent="PD3oeYnrGeV75WaED0k1-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;p&gt;Računar klijenta&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1429" y="-1" as="geometry">
+            <mxPoint x="-206" y="-71" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PD3oeYnrGeV75WaED0k1-13" connectable="0" parent="PD3oeYnrGeV75WaED0k1-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;code&gt;&lt;span&gt;Računar &lt;/span&gt;&lt;span&gt;na &lt;/span&gt;&lt;span&gt;kome &lt;/span&gt;&lt;span&gt;radi &lt;/span&gt;&lt;span&gt;servis&lt;/span&gt;&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1429" y="-1" as="geometry">
+            <mxPoint x="224" y="-71" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PD3oeYnrGeV75WaED0k1-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;SISTEM B — KLIJENT&lt;/p&gt;&lt;p&gt;Firma šalje fakture&lt;/p&gt;&lt;p&gt;Python klijentska aplikacija&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="220" x="90" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="PD3oeYnrGeV75WaED0k1-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;SISTEM A — WEB SERVIS&lt;/p&gt;&lt;p&gt;Prijem i evidencija faktura&lt;/p&gt;&lt;p&gt;Python + FastAPI&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="220" x="510" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="PD3oeYnrGeV75WaED0k1-3" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="&lt;p&gt;BAZA PODATAKA&lt;br&gt;SQLite&lt;/p&gt;&lt;p&gt;fakture.db&lt;/p&gt;" vertex="1">
+          <mxGeometry height="120" width="80" x="590" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="PD3oeYnrGeV75WaED0k1-8" edge="1" parent="1" source="PD3oeYnrGeV75WaED0k1-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.375;entryY=-0.025;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;jumpStyle=none;startArrow=classic;startFill=1;endArrow=classic;endFill=1;" target="PD3oeYnrGeV75WaED0k1-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PD3oeYnrGeV75WaED0k1-9" connectable="0" parent="PD3oeYnrGeV75WaED0k1-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;p&gt;&lt;code&gt;SQL upiti — čitanje i upis faktura&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1654" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

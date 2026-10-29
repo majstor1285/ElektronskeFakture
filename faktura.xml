@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faktura xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="faktura.xsd">
+    <broj>FA-2026-001</broj>
+    <izdavalac>Firma Alfa d.o.o.</izdavalac>
+    <primalac>Firma Beta d.o.o.</primalac>
+    <datum>2026-10-23</datum>
+    <iznos>12500.00</iznos>
+</faktura>

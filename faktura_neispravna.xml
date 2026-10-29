@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faktura>
+    <broj>FA-2026-005</broj>
+    <izdavalac>Firma Zeta d.o.o.</izdavalac>
+    <primalac>Firma Beta d.o.o.</primalac>
+    <datum>23.10.2026</datum>
+    <iznos>19500.00</iznos>
+</faktura>
