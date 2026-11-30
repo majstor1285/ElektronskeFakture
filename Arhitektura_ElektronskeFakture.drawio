@@ -1,15 +1,21 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="j7yW2lUg_r1Bv_4X70Bs">
-    <mxGraphModel dx="1414" dy="743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1178" dy="619" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="PD3oeYnrGeV75WaED0k1-6" edge="1" parent="1" source="PD3oeYnrGeV75WaED0k1-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="PD3oeYnrGeV75WaED0k1-2">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="W5hlHTPFJvSNue0K5sqe-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
+          <mxGeometry height="410" width="240" x="502" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="PD3oeYnrGeV75WaED0k1-6" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="383" as="sourcePoint" />
+            <mxPoint x="510" y="383" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="PD3oeYnrGeV75WaED0k1-7" connectable="0" parent="PD3oeYnrGeV75WaED0k1-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;p&gt;&lt;code&gt;HTTP / REST — JSON i XML&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.1429" y="-1" as="geometry">
-            <mxPoint x="9" y="-21" as="offset" />
+            <mxPoint x="10" y="-31" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="PD3oeYnrGeV75WaED0k1-12" connectable="0" parent="PD3oeYnrGeV75WaED0k1-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;p&gt;Računar klijenta&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
@@ -40,7 +46,22 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="cP6kcbsG9h_BJHuaGWAJ-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;XML razmena faktura&lt;/p&gt;&lt;p&gt;&lt;code&gt;faktura.xml&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;code&gt;faktura.xsd&lt;/code&gt; — validacija na servisu&lt;/p&gt;" vertex="1">
-          <mxGeometry height="30" width="140" x="340" y="430" as="geometry" />
+          <mxGeometry height="30" width="140" x="330" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="W5hlHTPFJvSNue0K5sqe-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Docker kontejnert" vertex="1">
+          <mxGeometry height="30" width="110" x="560" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="W5hlHTPFJvSNue0K5sqe-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;&lt;strong&gt;HTTP zahtev&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;code&gt;X-API-Key: [API ključ]&lt;/code&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="30" width="220" x="290" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="yp82Z93zmcRCon9MDXeE-4" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.001;exitY=0.622;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="510.22" y="416.20000000000005" as="sourcePoint" />
+            <mxPoint x="310" y="417" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yp82Z93zmcRCon9MDXeE-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;HTTP odgovor – JSON/XML + statusni kod&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="170" x="321" y="390" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

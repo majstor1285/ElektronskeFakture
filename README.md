@@ -49,3 +49,72 @@ Najvažniji fajlovi projekta:
 - `provera_xml.py` – provera XML dokumenta prema XSD šemi;
 - `citaj_xml.py` – primer čitanja XML dokumenta;
 - `posalji_xml_fakturu.py` i `posalji_pravi_xml.py`
+
+## 5. Instalacija i pokretanje projekta
+
+### 5.1. Preduslovi
+
+Za pokretanje projekta potrebno je imati instaliran Python i odgovarajuće biblioteke.
+
+Biblioteke se instaliraju iz komandne linije komandom:
+
+```bash
+pip install fastapi uvicorn requests lxml
+```
+
+### 5.2. Pokretanje REST servisa
+
+U komandnoj liniji potrebno je otvoriti direktorijum projekta i pokrenuti servis komandom:
+
+```bash
+python -m uvicorn servis:app --reload
+```
+
+Nakon pokretanja, servis je dostupan na adresi:
+
+`http://127.0.0.1:8000`
+
+OpenAPI dokumentacija i Swagger UI dostupni su na adresi:
+
+`http://127.0.0.1:8000/docs`
+
+### 5.3. Pokretanje klijentske aplikacije
+
+U drugom prozoru komandne linije, iz direktorijuma projekta, pokreće se klijentska aplikacija:
+
+```bash
+python klijent.py
+```
+
+Klijent šalje HTTP zahteve REST servisu i prikazuje rezultate komunikacije.
+
+## 6. Pokretanje pomoću Docker-a
+
+Projekat se može pokrenuti i u Docker kontejneru.
+
+Nakon instalacije i pokretanja Docker Desktop aplikacije, u direktorijumu projekta izvršava se komanda za izgradnju slike:
+
+```bash
+docker build -t elektronske-fakture .
+```
+
+Pokretanje kontejnera vrši se komandom:
+
+```bash
+docker run -d --name fakture-kontejner -p 8000:8000 elektronske-fakture
+```
+
+Nakon pokretanja, REST servis dostupan je na adresi:
+
+`http://127.0.0.1:8000`
+
+Swagger UI dokumentacija dostupna je na adresi:
+
+`http://127.0.0.1:8000/docs`
+
+Zaustavljanje kontejnera vrši se komandom:
+
+```bash
+docker stop fakture-kontejner
+```
+

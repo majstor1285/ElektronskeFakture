@@ -37,17 +37,41 @@ class Faktura(BaseModel):
     iznos: float
 
 
+class Faktura(BaseModel):
+    broj: str
+    izdavalac: str
+    primalac: str
+    datum: str
+    iznos: float
+
+
+class Poruka(BaseModel):
+    poruka: str
+class OdgovorIzmene(BaseModel):
+    poruka: str
+    faktura: Faktura
+
+
+class OdgovorBrisanja(BaseModel):
+    poruka: str
+    broj: str
+
+
+class OdgovorXML(BaseModel):
+    poruka: str
+    faktura: Faktura
+
+
 # Priprema baze pri pokretanju servisa
 napravi_tabelu()
 dodaj_pocetne_fakture()
 
-
-@app.get("/")
+@app.get("/", response_model=Poruka)
 def pocetna():
     return {"poruka": "REST servis za elektronske fakture radi!"}
 
 
-@app.get("/fakture")
+@app.get("/fakture", response_model=list[Faktura])
 def prikazi_fakture():
     veza = povezi_bazu()
     redovi = veza.execute(
@@ -58,7 +82,15 @@ def prikazi_fakture():
     return rezultat
 
 
-@app.get("/fakture/{broj_fakture}")
+@app.get(
+    "/fakture/{broj_fakture}",
+    response_model=Faktura,
+    responses={
+        401: {"description": "Neispravan ili nedostajući API ključ"},
+        404: {"description": "Faktura nije pronađena"},
+        500: {"description": "Interna greška servera"}
+    }
+)
 def prikazi_jednu_fakturu(broj_fakture: str):
     veza = povezi_bazu()
     red = veza.execute(
@@ -76,7 +108,17 @@ def prikazi_jednu_fakturu(broj_fakture: str):
     return dict(red)
 
 
-@app.post("/fakture")
+@app.post(
+    "/fakture",
+    response_model=Poruka,
+    status_code=201,
+    responses={
+        401: {"description": "Neispravan ili nedostajući API ključ"},
+        409: {"description": "Faktura sa ovim brojem već postoji"},
+        422: {"description": "Neispravni ili nedostajući podaci u zahtevu"},
+        500: {"description": "Interna greška servera"}
+    }
+)
 def dodaj_fakturu(nova_faktura: Faktura):
     veza = povezi_bazu()
 
@@ -109,7 +151,16 @@ def dodaj_fakturu(nova_faktura: Faktura):
     return {"poruka": "Faktura je uspešno dodata"}
 
 
-@app.put("/fakture/{broj_fakture}")
+@app.put(
+    "/fakture/{broj_fakture}",
+    response_model=OdgovorIzmene,
+    responses={
+        401: {"description": "Neispravan ili nedostajući API ključ"},
+        404: {"description": "Faktura nije pronađena"},
+        422: {"description": "Neispravni ili nedostajući podaci u zahtevu"},
+        500: {"description": "Interna greška servera"}
+    }
+)
 def izmeni_fakturu(broj_fakture: str, izmenjena_faktura: Faktura):
     veza = povezi_bazu()
 
@@ -146,7 +197,15 @@ def izmeni_fakturu(broj_fakture: str, izmenjena_faktura: Faktura):
         "faktura": dict(red)
     }
 
-@app.delete("/fakture/{broj_fakture}")
+@app.delete(
+    "/fakture/{broj_fakture}",
+    response_model=OdgovorBrisanja,
+    responses={
+        401: {"description": "Neispravan ili nedostajući API ključ"},
+        404: {"description": "Faktura nije pronađena"},
+        500: {"description": "Interna greška servera"}
+    }
+)
 def obrisi_fakturu(broj_fakture: str):
     veza = povezi_bazu()
 
@@ -174,6 +233,14 @@ def obrisi_fakturu(broj_fakture: str):
 
 @app.post(
     "/fakture/xml",
+    response_model=OdgovorXML,
+    responses={
+        200: {"description": "XML faktura je uspešno primljena i sačuvana"},
+        400: {"description": "XML dokument nije ispravan ili ne odgovara XSD šemi"},
+        401: {"description": "Neispravan ili nedostajući API ključ"},
+        409: {"description": "Faktura sa ovim brojem već postoji"},
+        500: {"description": "Interna greška servera"}
+    },
     openapi_extra={
         "requestBody": {
             "required": True,
