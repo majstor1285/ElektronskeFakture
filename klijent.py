@@ -1,8 +1,12 @@
 
 import requests
+import os
 
 adresa_servisa = "http://127.0.0.1:8000"
-zaglavlja = {"X-API-Key": "***UKLONJENO***"}
+
+API_KLJUC = os.getenv("API_KLJUC")
+
+zaglavlja = {"X-API-Key": API_KLJUC}
 
 nova_faktura = {
     "broj": "FA-2026-005",

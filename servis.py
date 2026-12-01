@@ -4,19 +4,20 @@ from pydantic import BaseModel
 from lxml import etree
 from baza import povezi_bazu, napravi_tabelu, dodaj_pocetne_fakture
 from fastapi.security import APIKeyHeader
+import os
 
 api_key_header = APIKeyHeader(
     name="X-API-Key",
     auto_error=False
 )
 
-API_KLJUC = "***UKLONJENO***"
+API_KLJUC = os.getenv("API_KLJUC")
 
 
 def proveri_api_kljuc(
     api_kljuc: str = Depends(api_key_header)
 ):
-    if api_kljuc != API_KLJUC:
+    if not API_KLJUC or api_kljuc != API_KLJUC:
         raise HTTPException(
             status_code=401,
             detail="Neispravan ili nedostajuci API kljuc"
