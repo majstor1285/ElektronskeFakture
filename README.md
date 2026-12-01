@@ -61,6 +61,19 @@ Biblioteke se instaliraju iz komandne linije komandom:
 ```bash
 pip install fastapi uvicorn requests lxml
 ```
+### 5.2. Podešavanje API ključa
+
+REST servis i klijentska aplikacija koriste API ključ za zaštitu pristupa. Ključ se ne čuva u izvornom kodu, već se učitava iz promenljive okruženja `API_KLJUC`.
+
+U Windows PowerShell-u promenljiva se podešava komandom:
+
+```powershell
+$env:API_KLJUC = "OVDE_UNESI_SVOJ_TAJNI_KLJUC"
+```
+
+Istu promenljivu potrebno je podesiti u svakom PowerShell prozoru u kojem se pokreće servis ili klijentska aplikacija.
+
+Stvarna vrednost API ključa ne upisuje se u izvornu dokumentaciju niti se objavljuje na GitHub-u.
 
 ### 5.2. Pokretanje REST servisa
 
@@ -101,8 +114,9 @@ docker build -t elektronske-fakture .
 Pokretanje kontejnera vrši se komandom:
 
 ```bash
-docker run -d --name fakture-kontejner -p 8000:8000 elektronske-fakture
-```
+docker run -d --name fakture-kontejner -p 8000:8000 -e API_KLJUC elektronske-fakture```
+
+Promenljiva okruženja `API_KLJUC` prosleđuje se Docker kontejneru iz okruženja u kojem se izvršava komanda. Pre pokretanja kontejnera potrebno je podesiti API ključ u PowerShell-u, prema uputstvu iz odeljka 5.2.
 
 Nakon pokretanja, REST servis dostupan je na adresi:
 
