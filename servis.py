@@ -4,6 +4,7 @@ from pydantic import BaseModel
 from lxml import etree
 from baza import povezi_bazu, napravi_tabelu, dodaj_pocetne_fakture
 from fastapi.security import APIKeyHeader
+import requests
 import os
 
 api_key_header = APIKeyHeader(
@@ -38,16 +39,16 @@ class Faktura(BaseModel):
     iznos: float
 
 
-class Faktura(BaseModel):
-    broj: str
-    izdavalac: str
-    primalac: str
-    datum: str
-    iznos: float
-
-
 class Poruka(BaseModel):
     poruka: str
+
+
+class OdgovorKursa(BaseModel):
+    osnovna_valuta: str
+    ciljna_valuta: str
+    kurs: float
+    datum: str
+
 class OdgovorIzmene(BaseModel):
     poruka: str
     faktura: Faktura
@@ -70,6 +71,63 @@ dodaj_pocetne_fakture()
 @app.get("/", response_model=Poruka)
 def pocetna():
     return {"poruka": "REST servis za elektronske fakture radi!"}
+
+
+@app.get("/kurs/{osnovna_valuta}/{ciljna_valuta}", response_model=OdgovorKursa)
+def preuzmi_kurs(osnovna_valuta: str, ciljna_valuta: str):
+
+    osnovna = osnovna_valuta.upper()
+    ciljna = ciljna_valuta.upper()
+
+    url = (
+        f"https://api.frankfurter.dev/v1/latest"
+        f"?base={osnovna}&symbols={ciljna}"
+    )
+
+    try:
+        odgovor = requests.get(url, timeout=10)
+
+        if odgovor.status_code == 404:
+            raise HTTPException(
+                status_code=400,
+                detail="Nepoznata valuta ili neispravan zahtev"
+            )
+
+        odgovor.raise_for_status()
+        podaci = odgovor.json()
+
+        if ciljna not in podaci.get("rates", {}):
+            raise HTTPException(
+                status_code=400,
+                detail="Trazeni kurs nije dostupan"
+            )
+
+        return {
+            "osnovna_valuta": osnovna,
+            "ciljna_valuta": ciljna,
+            "kurs": podaci["rates"][ciljna],
+            "datum": podaci["date"]
+        }
+
+    except requests.exceptions.Timeout:
+        raise HTTPException(
+            status_code=504,
+            detail="Isteklo je vreme cekanja na odgovor spoljnog servisa"
+        )
+
+    except requests.exceptions.RequestException:
+        raise HTTPException(
+            status_code=502,
+            detail="Greska pri komunikaciji sa spoljnim servisom za devizne kurseve"
+        )
+
+    except (KeyError, ValueError):
+        raise HTTPException(
+            status_code=502,
+            detail="Neispravan odgovor spoljnog servisa"
+        )
+
+
 
 
 @app.get("/fakture", response_model=list[Faktura])

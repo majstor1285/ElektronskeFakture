@@ -29,9 +29,13 @@ def dodaj_pocetne_fakture():
     veza = povezi_bazu()
 
     pocetne_fakture = [
-        ("FA-2026-001", "Firma Alfa d.o.o.", "Firma Beta d.o.o.", "2026-10-23", 12500.00),
-        ("FA-2026-002", "Firma Gamma d.o.o.", "Firma Beta d.o.o.", "2026-10-23", 8500.00),
-    ]
+    ("FA-2026-001", "Firma Alfa d.o.o.", "Firma Beta d.o.o.", "2026-10-23", 12500.00),
+    ("FA-2026-002", "Firma Gamma d.o.o.", "Firma Beta d.o.o.", "2026-10-23", 8500.00),
+    ("FA-2026-003", "Firma Delta d.o.o.", "Firma Beta d.o.o.", "2026-10-23", 18000.00),
+    ("FA-2026-004", "Firma Epsilon d.o.o.", "Firma Beta d.o.o.", "2026-10-23", 22000.00),
+    ("FA-2026-005", "Firma Zeta d.o.o.", "Firma Beta d.o.o.", "2026-10-27", 19500.00),
+    ("FA-2026-006", "Firma Eta d.o.o.", "Firma Beta d.o.o.", "2026-10-29", 14500.00),
+]
 
     veza.executemany("""
         INSERT OR IGNORE INTO fakture

@@ -18,6 +18,7 @@ Projekat „Elektronske fakture” predstavlja jednostavan distribuirani sistem 
 - XSD – definisanje i provera strukture XML dokumenta
 - lxml – obrada i validacija XML dokumenata
 - Requests – HTTP komunikacija klijenta sa servisom
+- Frankfurter API – javni REST servis za preuzimanje deviznih kurseva
 - OpenAPI / Swagger UI – dokumentovanje i testiranje API-ja
 - Git i GitHub – upravljanje izvornim kodom
 
@@ -34,6 +35,7 @@ Servis omogućava:
 - proveru XML dokumenta prema XSD šemi;
 - zaštitu pristupa pomoću API ključa;
 - vraćanje odgovarajućih HTTP statusnih kodova za pojedine greške.
+- preuzimanje aktuelnog deviznog kursa korišćenjem spoljnog Frankfurter REST API-ja.
 
 ## 4. Struktura projekta
 
@@ -75,7 +77,7 @@ Istu promenljivu potrebno je podesiti u svakom PowerShell prozoru u kojem se pok
 
 Stvarna vrednost API ključa ne upisuje se u izvornu dokumentaciju niti se objavljuje na GitHub-u.
 
-### 5.2. Pokretanje REST servisa
+### 5.3. Pokretanje REST servisa
 
 U komandnoj liniji potrebno je otvoriti direktorijum projekta i pokrenuti servis komandom:
 
@@ -91,7 +93,7 @@ OpenAPI dokumentacija i Swagger UI dostupni su na adresi:
 
 `http://127.0.0.1:8000/docs`
 
-### 5.3. Pokretanje klijentske aplikacije
+### 5.4. Pokretanje klijentske aplikacije
 
 U drugom prozoru komandne linije, iz direktorijuma projekta, pokreće se klijentska aplikacija:
 
@@ -100,6 +102,32 @@ python klijent.py
 ```
 
 Klijent šalje HTTP zahteve REST servisu i prikazuje rezultate komunikacije.
+
+### 5.5. Integracija sa spoljnim servisom
+
+REST servis omogućava komunikaciju sa javnim Frankfurter API servisom za preuzimanje deviznih kurseva.
+
+Za preuzimanje kursa koristi se endpoint:
+
+`GET /kurs/{osnovna_valuta}/{ciljna_valuta}`
+
+Primer zahteva za preuzimanje kursa između evra (EUR) i američkog dolara (USD):
+
+`http://127.0.0.1:8000/kurs/EUR/USD`
+
+Servis šalje HTTP zahtev spoljnjem Frankfurter API servisu, preuzima odgovor u JSON formatu i vraća osnovnu valutu, ciljnu valutu, kurs i datum.
+
+Za pristup endpoint-u potrebno je proslediti API ključ u HTTP zaglavlju `X-API-Key`.
+
+Primer uspešnog odgovora:
+
+```json
+{
+    "osnovna_valuta": "EUR",
+    "ciljna_valuta": "USD",
+    "kurs": 1.09,
+    "datum": "2026-12-01"
+}
 
 ## 6. Pokretanje pomoću Docker-a
 
@@ -114,7 +142,7 @@ docker build -t elektronske-fakture .
 Pokretanje kontejnera vrši se komandom:
 
 ```bash
-docker run -d --name fakture-kontejner -p 8000:8000 -e API_KLJUC elektronske-fakture```
+docker run -d --name fakture-kontejner -p 8000:8000 -e API_KLJUC elektronske-fakture
 
 Promenljiva okruženja `API_KLJUC` prosleđuje se Docker kontejneru iz okruženja u kojem se izvršava komanda. Pre pokretanja kontejnera potrebno je podesiti API ključ u PowerShell-u, prema uputstvu iz odeljka 5.2.
 

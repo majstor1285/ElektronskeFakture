@@ -1,16 +1,16 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="j7yW2lUg_r1Bv_4X70Bs">
-    <mxGraphModel dx="1178" dy="619" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1078" dy="684" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="W5hlHTPFJvSNue0K5sqe-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
-          <mxGeometry height="410" width="240" x="502" y="285" as="geometry" />
+          <mxGeometry height="410" width="240" x="386" y="285" as="geometry" />
         </mxCell>
         <mxCell id="PD3oeYnrGeV75WaED0k1-6" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="310" y="383" as="sourcePoint" />
-            <mxPoint x="510" y="383" as="targetPoint" />
+            <mxPoint x="194" y="383" as="sourcePoint" />
+            <mxPoint x="394" y="383" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="PD3oeYnrGeV75WaED0k1-7" connectable="0" parent="PD3oeYnrGeV75WaED0k1-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;p&gt;&lt;code&gt;HTTP / REST — JSON i XML&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
@@ -20,7 +20,7 @@
         </mxCell>
         <mxCell id="PD3oeYnrGeV75WaED0k1-12" connectable="0" parent="PD3oeYnrGeV75WaED0k1-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;p&gt;Računar klijenta&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.1429" y="-1" as="geometry">
-            <mxPoint x="-206" y="-71" as="offset" />
+            <mxPoint x="-185" y="-67" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="PD3oeYnrGeV75WaED0k1-13" connectable="0" parent="PD3oeYnrGeV75WaED0k1-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;code&gt;&lt;span&gt;Računar &lt;/span&gt;&lt;span&gt;na &lt;/span&gt;&lt;span&gt;kome &lt;/span&gt;&lt;span&gt;radi &lt;/span&gt;&lt;span&gt;servis&lt;/span&gt;&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
@@ -29,13 +29,13 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="PD3oeYnrGeV75WaED0k1-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;SISTEM B — KLIJENT&lt;/p&gt;&lt;p&gt;Firma šalje fakture&lt;/p&gt;&lt;p&gt;Python klijentska aplikacija&lt;/p&gt;" vertex="1">
-          <mxGeometry height="100" width="220" x="90" y="340" as="geometry" />
+          <mxGeometry height="100" width="181" x="13" y="340" as="geometry" />
         </mxCell>
         <mxCell id="PD3oeYnrGeV75WaED0k1-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;SISTEM A — WEB SERVIS&lt;/p&gt;&lt;p&gt;Prijem i evidencija faktura&lt;/p&gt;&lt;p&gt;Python + FastAPI&lt;/p&gt;" vertex="1">
-          <mxGeometry height="100" width="220" x="510" y="340" as="geometry" />
+          <mxGeometry height="100" width="220" x="394" y="340" as="geometry" />
         </mxCell>
         <mxCell id="PD3oeYnrGeV75WaED0k1-3" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="&lt;p&gt;BAZA PODATAKA&lt;br&gt;SQLite&lt;/p&gt;&lt;p&gt;fakture.db&lt;/p&gt;" vertex="1">
-          <mxGeometry height="120" width="80" x="590" y="570" as="geometry" />
+          <mxGeometry height="120" width="80" x="474" y="570" as="geometry" />
         </mxCell>
         <mxCell id="PD3oeYnrGeV75WaED0k1-8" edge="1" parent="1" source="PD3oeYnrGeV75WaED0k1-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.375;entryY=-0.025;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;jumpStyle=none;startArrow=classic;startFill=1;endArrow=classic;endFill=1;" target="PD3oeYnrGeV75WaED0k1-3">
           <mxGeometry relative="1" as="geometry" />
@@ -46,22 +46,43 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="cP6kcbsG9h_BJHuaGWAJ-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;XML razmena faktura&lt;/p&gt;&lt;p&gt;&lt;code&gt;faktura.xml&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;code&gt;faktura.xsd&lt;/code&gt; — validacija na servisu&lt;/p&gt;" vertex="1">
-          <mxGeometry height="30" width="140" x="330" y="460" as="geometry" />
+          <mxGeometry height="30" width="140" x="214" y="460" as="geometry" />
         </mxCell>
         <mxCell id="W5hlHTPFJvSNue0K5sqe-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Docker kontejnert" vertex="1">
-          <mxGeometry height="30" width="110" x="560" y="258" as="geometry" />
+          <mxGeometry height="30" width="110" x="444" y="258" as="geometry" />
         </mxCell>
         <mxCell id="W5hlHTPFJvSNue0K5sqe-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;&lt;strong&gt;HTTP zahtev&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;code&gt;X-API-Key: [API ključ]&lt;/code&gt;&lt;/p&gt;" vertex="1">
-          <mxGeometry height="30" width="220" x="290" y="300" as="geometry" />
+          <mxGeometry height="30" width="220" x="174" y="300" as="geometry" />
         </mxCell>
         <mxCell id="yp82Z93zmcRCon9MDXeE-4" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.001;exitY=0.622;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="510.22" y="416.20000000000005" as="sourcePoint" />
-            <mxPoint x="310" y="417" as="targetPoint" />
+            <mxPoint x="394.22" y="416.20000000000005" as="sourcePoint" />
+            <mxPoint x="194" y="417" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="yp82Z93zmcRCon9MDXeE-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;HTTP odgovor – JSON/XML + statusni kod&lt;/font&gt;" vertex="1">
-          <mxGeometry height="30" width="170" x="321" y="390" as="geometry" />
+          <mxGeometry height="30" width="170" x="205" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="QqQBbHVbYx4aQ-94NyGO-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;&lt;strong&gt;Frankfurter API&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="55" width="100" x="710" y="362.5" as="geometry" />
+        </mxCell>
+        <mxCell id="QqQBbHVbYx4aQ-94NyGO-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&#xa;&lt;p&gt;&lt;code&gt;&lt;span&gt;Javni servis za devizne kurseve&lt;/span&gt;&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&#xa;&#xa;" vertex="1">
+          <mxGeometry height="30" width="90" x="710" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="QqQBbHVbYx4aQ-94NyGO-12" edge="1" parent="1" source="PD3oeYnrGeV75WaED0k1-2" style="endArrow=classic;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="QqQBbHVbYx4aQ-94NyGO-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="584" y="377.5" as="sourcePoint" />
+            <mxPoint x="654" y="377.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QqQBbHVbYx4aQ-94NyGO-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=9;" value="&lt;p&gt;&lt;code&gt;HTTP/REST – JSON&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="30" width="90" x="621" y="364" as="geometry" />
+        </mxCell>
+        <mxCell id="QqQBbHVbYx4aQ-94NyGO-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=10;" value="&#xa;&lt;p&gt;&lt;code&gt;&lt;span&gt;Zahtev: osnovna i ciljna valuta&lt;/span&gt;&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&#xa;&#xa;" vertex="1">
+          <mxGeometry height="30" width="80" x="627" y="401" as="geometry" />
+        </mxCell>
+        <mxCell id="QqQBbHVbYx4aQ-94NyGO-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=10;" value="&lt;p&gt;&lt;code&gt;Odgovor: kurs i datum&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="637" y="438" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
